@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Farouk AutoTech — engineering tomorrow through automotive technology, innovation and youth empowerment.">
+<title>Farouk AutoTech | Engineering Tomorrow</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#0B0D10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0A84FF;--black:#0B0D10;--steel:#3A4750;--green:#3CFF7A;--silver:#C7CCD4;
+  --white:#F5F7FA;--muted:#9BA7B3;--line:rgba(199,204,212,.13);--card:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(10,132,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(10,132,255,.08) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 70%);z-index:-2}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s;padding:20px 0}
+nav.scrolled{background:rgba(11,13,16,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk",Inter,Arial,sans-serif;font-weight:800;letter-spacing:-.5px}
+.logo-img{height:36px;width:auto;display:block;transition:height .35s;filter:drop-shadow(0 0 14px rgba(10,132,255,.35))}
+nav.scrolled .logo-img{height:30px}
+footer .logo-img{height:44px}
+.nav-links{display:flex;gap:25px;color:#b8c0c8;font-size:13px}
+.nav-links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;padding:13px 19px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;transition:.25s}
+.btn-blue{background:var(--blue);color:white;box-shadow:0 10px 30px rgba(10,132,255,.2)}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 15px 35px rgba(10,132,255,.32)}
+.btn-outline{border-color:rgba(199,204,212,.24);background:rgba(255,255,255,.025)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:100vh;display:grid;align-items:center;position:relative;padding:130px 0 80px;overflow:hidden}
+.hero-glow{position:absolute;width:650px;height:650px;border-radius:50%;right:-250px;top:100px;background:radial-gradient(circle,rgba(10,132,255,.18),transparent 68%);filter:blur(10px)}
+.hero-content{max-width:790px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 15px var(--green)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,Arial,sans-serif;line-height:1.05}
+h1{font-size:clamp(52px,8vw,104px);letter-spacing:-5px;max-width:900px}
+.gradient{background:linear-gradient(100deg,#fff 30%,#9bcfff);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:650px;color:#aeb7c0;font-size:18px;margin:28px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.tech-line{display:flex;gap:25px;margin-top:70px;color:#68737e;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}
+.tech-line span{display:flex;align-items:center;gap:8px}.tech-line i{width:22px;height:1px;background:var(--blue)}
+section{padding:110px 0}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:48px}
+.kicker{color:var(--blue);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-bottom:12px}
+h2{font-size:clamp(36px,5vw,64px);letter-spacing:-2.5px}
+.section-head p{max-width:470px;color:#9ba5ae}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px}
+.about-copy{color:#adb7c0;font-size:17px}
+.about-copy p+p{margin-top:20px}
+.quote{margin-top:30px;border-left:2px solid var(--blue);padding:5px 0 5px 22px;color:white;font-family:"Space Grotesk",Inter,Arial,sans-serif;font-size:23px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:16px;padding:27px;position:relative;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(10,132,255,.5)}
+.card:after{content:"";position:absolute;width:120px;height:120px;right:-50px;top:-50px;border-radius:50%;background:rgba(10,132,255,.08)}
+.icon{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;background:rgba(10,132,255,.12);color:var(--blue);font-weight:800;margin-bottom:28px}
+.card h3{font-size:20px;margin-bottom:10px}.card p{font-size:14px;color:#8f9ba6}
+.vision{position:relative;overflow:hidden;background:linear-gradient(115deg,#0d1116,#101820 55%,#0b0d10);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vision:before{content:"FAROUK";position:absolute;right:-80px;top:20px;font:800 160px "Space Grotesk",Inter,Arial,sans-serif;color:rgba(255,255,255,.025);letter-spacing:-10px}
+.vision-content{max-width:900px}.vision h2{font-size:clamp(43px,6vw,78px);margin-bottom:25px}.vision p{color:#adb7c0;font-size:17px;max-width:760px}
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.partner-card{min-height:210px}
+.partner-card h3{font-size:24px}.partner-card p{max-width:430px}
+.sponsor{background:var(--blue);color:white;position:relative;overflow:hidden}
+.sponsor:after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-200px;top:-170px;box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.02)}
+.sponsor .container{position:relative;z-index:1}.sponsor h2{max-width:750px}.sponsor p{max-width:650px;margin:20px 0 28px;color:#e1efff}.sponsor .btn{background:#0b0d10}#contact .btn-blue{background:var(--blue)}
+.launch{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.launch-panel{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:18px;padding:35px}
+.launch-panel .status{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}
+.scan{height:170px;margin-top:30px;position:relative;overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(10,132,255,.08) 19px),repeating-linear-gradient(90deg,transparent 0 36px,rgba(10,132,255,.07) 37px)}
+.scan:before{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:var(--blue);box-shadow:0 0 20px var(--blue);animation:scan 3s linear infinite}
+@keyframes scan{to{top:100%}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--black);padding:30px}.stat strong{font:700 38px "Space Grotesk",Inter,Arial,sans-serif;color:white}.stat span{display:block;color:#78848f;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-top:5px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.contact-info p{color:#9ba5ae;margin:18px 0 28px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#87929d;font-weight:700}
+input,textarea,select{background:#0e1216;border:1px solid var(--line);color:white;border-radius:9px;padding:13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.08)}
+textarea{min-height:140px;resize:vertical}
+.form-status{font-size:13px;min-height:20px;color:var(--muted)}.form-status.ok{color:var(--green)}.form-status.err{color:#ff7a7a}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+input:invalid:not(:placeholder-shown):not(:focus),textarea:invalid:not(:placeholder-shown):not(:focus){border-color:#ff7a7a}
+footer{border-top:1px solid var(--line);padding:45px 0 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px}.footer-desc{max-width:400px;color:#7f8a94;font-size:13px;margin-top:15px}
+.footer-links{display:flex;gap:25px;color:#89949e;font-size:12px;flex-wrap:wrap}
+.copyright{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:#626d77;display:flex;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){
+ .nav-links,.nav-cta{display:none}.menu{display:block}.nav-links.open{display:flex;position:absolute;left:4%;right:4%;top:70px;background:#0d1014;border:1px solid var(--line);padding:20px;border-radius:14px;flex-direction:column}
+ h1{letter-spacing:-3px}.about-grid,.launch,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.partner-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:18px}
+}
+@media(max-width:560px){
+ .logo-img{height:30px}nav.scrolled .logo-img{height:27px}section{padding:80px 0}.hero{padding-top:120px}.hero p{font-size:16px}.tech-line{display:none}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:28px}.footer-top,.copyright{display:block}.footer-links{margin-top:25px}.copyright span{display:block;margin-top:8px}form{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none}.scan:before{animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo"><img class="logo-img" src="assets/logo-mark.svg" width="54" height="36" alt=""><span>FAROUK <small style="color:#7d8994">AUTOTECH</small></span></a>
+    <div class="nav-links" id="links">
+      <a href="#about">About</a><a href="#what-we-do">What We Do</a><a href="#vision">Vision</a><a href="#partners">Partnerships</a><a href="#sponsorship">Sponsorship</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-blue nav-cta" href="#contact">Partner With Us</a>
+    <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="container hero-content reveal">
+    <div class="eyebrow"><span class="dot"></span> Emerging Automotive Technology Company</div>
+    <h1><span class="gradient">Engineering Tomorrow.</span><br>Driving Innovation.</h1>
+    <p>Farouk AutoTech is building toward an automotive innovation hub where engineering, technology and human development converge to create solutions for Nigeria and beyond.</p>
+    <div class="actions"><a class="btn btn-blue" href="#contact">Partner With Us ↗</a><a class="btn btn-outline" href="#sponsorship">Sponsor Our Journey</a></div>
+    <div class="tech-line"><span><i></i> Automotive Engineering</span><span><i></i> Indigenous Innovation</span><span><i></i> Youth Empowerment</span></div>
+  </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-head reveal"><div><div class="kicker">01 / The Story</div><h2>Built from a bigger idea.</h2></div><p>Farouk AutoTech exists to help shift the narrative from consumption toward creation, practical skills and indigenous technological innovation.</p></div>
+  <div class="about-grid">
+   <div class="about-copy reveal">
+    <p>Nigeria has largely operated as a consumer-driven economy, importing more than it produces. Farouk AutoTech emerges as a response to that imbalance with a vision to bridge technology and innovation in ways that empower people, strengthen industries and contribute to national development.</p>
+    <p>We believe in building a generation of creators: young Nigerians equipped with practical skills, encouraged to innovate and supported in turning ideas into impactful solutions.</p>
+    <div class="quote">“Building a generation of creators rather than consumers.”</div>
+   </div>
+   <div class="card reveal"><div class="icon">01</div><h3>Our Mission</h3><p>To revolutionize Nigeria’s automotive industry through innovative, reliable and technology-driven solutions that improve vehicle performance, safety, sustainability and user experience — while empowering the next generation through education, research and hands-on innovation.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="what-we-do">
+ <div class="container">
+  <div class="section-head reveal"><div><div class="kicker">02 / Capabilities</div><h2>Where engineering meets impact.</h2></div><p>A multidisciplinary direction spanning automotive technology, technical services, research, education and community development.</p></div>
+  <div class="cards">
+   <div class="card reveal"><div class="icon">AT</div><h3>Automotive Technology</h3><p>Developing technology-driven approaches to vehicle performance, safety, sustainability and user experience.</p></div>
+   <div class="card reveal"><div class="icon">RD</div><h3>Research & Development</h3><p>Researching automotive technologies, vehicle solutions and prototypes to advance technical capability.</p></div>
+   <div class="card reveal"><div class="icon">TE</div><h3>Technical Engineering</h3><p>Engineering, maintenance and technical optimization of automotive systems with a focus on efficiency and safety.</p></div>
+   <div class="card reveal"><div class="icon">AS</div><h3>Automotive Services</h3><p>Planned operations include vehicle repair, servicing, maintenance and access to automotive parts and vehicles.</p></div>
+   <div class="card reveal"><div class="icon">ED</div><h3>Education & Community</h3><p>Creating pathways for skills training, educational outreach and community development initiatives.</p></div>
+   <div class="card reveal"><div class="icon">FM</div><h3>Future Mobility</h3><p>Exploring how vehicle innovation can contribute to agriculture, education, healthcare, mobility and wider human development.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="vision" id="vision">
+ <div class="container vision-content reveal">
+  <div class="kicker">03 / Our Vision</div>
+  <h2>Become Africa’s leading automotive innovation hub.</h2>
+  <p>Farouk AutoTech envisions a future where advanced automotive technologies become catalysts for everyday progress supporting smarter agricultural systems, modern educational tools, improved healthcare delivery and sustainable mobility.</p>
+  <div class="actions" style="margin-top:28px"><a class="btn btn-blue" href="#contact">Build With Us ↗</a></div>
+ </div>
+</section>
+
+<section id="partners">
+ <div class="container">
+  <div class="section-head reveal"><div><div class="kicker">04 / Collaboration</div><h2>Why partner with us?</h2></div><p>Strategic collaboration can connect Farouk AutoTech with organizations that believe engineering and innovation can create measurable human impact.</p></div>
+  <div class="partner-grid">
+   <div class="card partner-card reveal"><div class="icon">01</div><h3>Innovation Exposure</h3><p>Collaborate around emerging automotive technology, research and engineering ideas.</p></div>
+   <div class="card partner-card reveal"><div class="icon">02</div><h3>Youth Engagement</h3><p>Support practical learning, technical development and the next generation of Nigerian innovators.</p></div>
+   <div class="card partner-card reveal"><div class="icon">03</div><h3>Technology Collaboration</h3><p>Explore knowledge exchange, joint initiatives and technology driven projects.</p></div>
+   <div class="card partner-card reveal"><div class="icon">04</div><h3>National Development</h3><p>Contribute to indigenous innovation, job creation and solutions addressing real-world challenges.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sponsor" id="sponsorship">
+ <div class="container reveal">
+  <div class="kicker" style="color:#b9e0ff">05 / Sponsorship</div>
+  <h2>Help engineer what comes next.</h2>
+  <p>Farouk AutoTech is open to sponsorship and collaboration with automotive companies, technology companies, engineering firms, financial institutions, telecommunications companies, educational institutions, government organizations, startups, corporate brands and individual supporters.</p>
+  <div class="actions"><a class="btn" href="#contact">Become a Sponsor ↗</a><a class="btn btn-outline" style="border-color:rgba(255,255,255,.4)" href="#contact">Discuss a Partnership</a></div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="launch">
+   <div class="reveal"><div class="kicker">06 / The Journey</div><h2>The future is being engineered.</h2><p style="color:#9ba5ae;margin-top:20px">Farouk AutoTech is at the beginning of a long-term journey toward advanced automotive technology, strategic partnerships, youth-led innovation and sustainable growth.</p></div>
+   <div class="launch-panel reveal"><div class="status"><span class="dot"></span> Development Phase</div><div class="scan" aria-hidden="true"></div><p style="font-size:12px;color:#7f8b95;margin-top:15px">A major launch is being prepared. Follow the journey and explore opportunities to collaborate.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-head reveal"><div><div class="kicker">07 / Growth</div><h2>Measuring the journey.</h2></div><p>Impact figures will be published as verified milestones are achieved. No unverified numbers are presented.</p></div>
+  <div class="stats reveal">
+   <div class="stat"><strong>XX+</strong><span>Projects</span></div><div class="stat"><strong>XX+</strong><span>Innovators</span></div><div class="stat"><strong>XX+</strong><span>Partners</span></div><div class="stat"><strong>XX+</strong><span>Communities</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sponsor" id="contact" style="background:#0e141a">
+ <div class="container">
+  <div class="contact-grid">
+   <div class="contact-info reveal"><div class="kicker">08 / Contact</div><h2>Let’s build the future together.</h2><p>Whether you are an organization, institution, investor, engineering company, brand or individual supporter, start a conversation about how we can collaborate.</p><div class="eyebrow" style="margin:0;color:#6f7c87"><span class="dot" style="background:var(--blue)"></span> Contact details to be added</div></div>
+   <form id="contactForm" class="reveal" novalidate>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div>
+    <div class="field"><label for="org">Organization</label><input id="org" name="organization" placeholder="Company / institution"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+    <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" placeholder="Phone number"></div>
+    <div class="field full"><label for="type">Partnership Type</label><select id="type" name="partnership_type"><option>Partnership</option><option>Sponsorship</option><option>Technology Collaboration</option><option>Education & Community</option><option>Other</option></select></div>
+    <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us how you'd like to collaborate..."></textarea></div>
+    <button class="btn btn-blue field full" id="submitBtn" type="submit">Start a Conversation ↗</button>
+    <p class="form-status field full" id="formStatus" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-top"><div><a href="#home" class="logo"><img class="logo-img" src="assets/logo-mark.svg" width="54" height="36" alt=""><span>FAROUK AUTOTECH</span></a><p class="footer-desc">Automotive technology, engineering innovation and youth empowerment — building toward a future of indigenous technological advancement.</p></div><div class="footer-links"><a href="#about">About</a><a href="#what-we-do">What We Do</a><a href="#vision">Vision</a><a href="#partners">Partnerships</a><a href="#contact">Contact</a></div></div>
+  <div class="copyright"><span>© Farouk AutoTech 2026</span><span>Engineering Tomorrow. Driving Innovation.</span></div>
+ </div>
+</footer>
+<script>
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),links=document.getElementById('links');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+/* ---- Contact form ----
+   Paste your Formspree endpoint below (looks like https://formspree.io/f/abcdwxyz). */
+const FORM_ENDPOINT='https://formspree.io/f/mjyrwkor';
+const form=document.getElementById('contactForm'),statusEl=document.getElementById('formStatus'),submitBtn=document.getElementById('submitBtn');
+const say=(msg,cls)=>{statusEl.textContent=msg;statusEl.className='form-status field full '+(cls||'')};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return}
+  if(FORM_ENDPOINT.includes('YOUR_FORM_ID')){say('The form is not connected yet. Please email us directly for now.','err');return}
+  const label=submitBtn.textContent;submitBtn.disabled=true;submitBtn.textContent='Sending…';say('');
+  try{
+    const res=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+    if(res.ok){form.reset();say('Thank you. Your message has been sent and we will get back to you soon.','ok')}
+    else{const d=await res.json().catch(()=>({}));say((d.errors&&d.errors.map(x=>x.message).join(', '))||'Something went wrong. Please try again.','err')}
+  }catch(err){say('Network error. Please check your connection and try again.','err')}
+  finally{submitBtn.disabled=false;submitBtn.textContent=label}
+});
+</script>
+</body>
+</html>
